@@ -1,0 +1,1138 @@
+/* =================================== */
+/* == GLOBAL & ROOT VARIABLES       == */
+/* =================================== */
+:root {
+    --color-bg: #0a0a0f; /* Deep, dark background */
+    --color-primary: #00f2ff; /* Neon Blue */
+    --color-secondary: #ff00c1; /* Neon Pink */
+    --color-gold: #d4af37; /* Dubai Luxury Gold */
+    --color-text: #e0e0e0;
+    --color-glass: rgba(26, 26, 40, 0.6);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.15);
+    
+    --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-secondary: 'Times New Roman', Times, serif; /* For contrast */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* This enables 3D perspective for child elements */
+    perspective: 1000px;
+}
+
+/* =================================== */
+/* == 3D INTRO LOADER               == */
+/* =================================== */
+#intro-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at bottom, #0a0a0f 0%, #1a1a2e 100%);
+    opacity: 1;
+    transition: opacity 1.5s ease-out 4.5s; /* Fade out after 4.5s */
+}
+
+/* "iPhone 17 Pro Max luxury 3D wallpaper" simulation */
+.intro-bg-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(217deg, rgba(255,0,193,0.3), rgba(255,0,0,0) 70.71%),
+        linear-gradient(127deg, rgba(0,242,255,0.3), rgba(0,255,0,0) 70.71%),
+        linear-gradient(336deg, rgba(212,175,55,0.3), rgba(0,0,255,0) 70.71%);
+    animation: gradient-flow 20s ease infinite;
+}
+
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.intro-3d-scene {
+    perspective: 1500px;
+    transform-style: preserve-3d;
+}
+
+.intro-text-wrapper {
+    transform-style: preserve-3d;
+    animation: rotateIntro 12s ease-in-out 0.5s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+@keyframes rotateIntro {
+    0% {
+        opacity: 0;
+        transform: rotateX(90deg) rotateY(-30deg) translateZ(100px);
+    }
+    25% {
+        opacity: 1;
+        transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+    }
+    75% {
+        opacity: 1;
+        transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+    }
+    100% {
+        opacity: 0;
+        transform: rotateX(-90deg) rotateY(30deg) translateZ(-100px);
+    }
+}
+
+.intro-text {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--color-text);
+    text-align: center;
+}
+
+.intro-name {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 10px var(--color-gold),
+        0 0 20px var(--color-gold),
+        0 0 40px rgba(212, 175, 55, 0.5);
+}
+
+.intro-tagline {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    color: var(--color-primary);
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out 3s forwards;
+    text-shadow: 0 0 10px var(--color-primary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CSS-only 3D Floating Shapes */
+.css-shape {
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: float 20s infinite linear;
+}
+.css-shape.cube {
+    width: 30px;
+    height: 30px;
+    top: 20%;
+    left: 15%;
+    background: rgba(0, 242, 255, 0.2);
+    border: 1px solid var(--color-primary);
+    animation-duration: 25s;
+    transform: rotateY(45deg) rotateX(20deg);
+}
+.css-shape.candle { /* 3D Trading Candle */
+    width: 10px;
+    height: 40px;
+    top: 70%;
+    left: 80%;
+    background: #00ff00;
+    border: 1px solid white;
+    box-shadow: 0 0 10px #00ff00;
+    animation-duration: 18s;
+    animation-delay: -5s;
+}
+.css-shape.candle::before { /* Wick */
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 4px;
+    width: 2px;
+    height: 5px;
+    background: white;
+}
+.css-shape.book { /* 3D Book */
+    width: 40px;
+    height: 50px;
+    top: 60%;
+    left: 20%;
+    background: var(--color-secondary);
+    border: 2px solid white;
+    transform: rotateY(-30deg) rotateX(10deg);
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.3);
+    animation-duration: 22s;
+    animation-delay: -10s;
+}
+.css-shape.pen { /* 3D Pen */
+    width: 5px;
+    height: 60px;
+    top: 10%;
+    left: 75%;
+    background: linear-gradient(var(--color-gold), #fff);
+    transform: rotateZ(45deg);
+    animation-duration: 15s;
+    animation-delay: -3s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+    50% { transform: translateY(-30px) rotateX(180deg) rotateY(180deg); }
+    100% { transform: translateY(0px) rotateX(360deg) rotateY(360deg); }
+}
+
+/* =================================== */
+/* == MAIN CONTENT (Post-Loader)    == */
+/* =================================== */
+#main-content {
+    opacity: 0;
+    animation: fadeInMain 1s ease-in 5s forwards;
+}
+
+@keyframes fadeInMain {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =================================== */
+/* == HEADER & NAV                  == */
+/* =================================== */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 5%;
+    z-index: 1000;
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    text-shadow: 0 0 8px var(--color-gold);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease-out;
+}
+
+.nav-links a:hover {
+    color: var(--color-primary);
+    text-shadow: 0 0 10px var(--color-primary);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* =================================== */
+/* == GENERAL SECTION STYLING       == */
+/* =================================== */
+.content-section {
+    padding: 6rem 8%;
+    min-height: 80vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 3rem;
+    text-align: left;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title span {
+    color: var(--color-primary);
+    font-family: var(--font-secondary);
+    margin-right: 0.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text);
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+/* =================================== */
+/* == 1. HERO SECTION & PARALLAX    == */
+/* =================================== */
+#hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+    overflow: hidden;
+    /* Create 3D space for parallax */
+    transform-style: preserve-3d;
+}
+
+.parallax-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(10, 10, 15, 0.8), rgba(10, 10, 15, 0.8)),
+                linear-gradient(217deg, rgba(255,0,193,0.1), rgba(255,0,0,0) 70.71%),
+                linear-gradient(127deg, rgba(0,242,255,0.1), rgba(0,255,0,0) 70.71%);
+    z-index: -1;
+    /* 3D Parallax: Push back and scale up */
+    transform: translateZ(-20px) scale(3);
+}
+
+.hero-content {
+    z-index: 1;
+    /* 3D Parallax: Keep forward */
+    transform: translateZ(0);
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.hero-title .prefix {
+    font-size: 2rem;
+    font-weight: 300;
+    display: block;
+    color: var(--color-text);
+}
+
+.neon-text-gold {
+    color: var(--color-gold);
+    text-shadow: 0 0 5px var(--color-gold), 0 0 15px var(--color-gold);
+}
+
+#typewriter {
+    border-right: 3px solid var(--color-gold);
+    animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--color-gold); }
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin: 1rem 0 2rem;
+    max-width: 600px;
+    opacity: 0.9;
+}
+
+/* 3D Neon Button */
+.cta-button {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    color: var(--color-primary);
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--color-primary), inset 0 0 10px var(--color-primary);
+    transform: perspective(500px) translateZ(0);
+}
+
+.cta-button:hover {
+    color: var(--color-bg);
+    background: var(--color-primary);
+    box-shadow: 0 0 20px var(--color-primary), 0 0 40px var(--color-primary);
+    transform: perspective(500px) translateZ(20px);
+}
+
+/* =================================== */
+/* == 2. ABOUT ME SECTION           == */
+/* =================================== */
+#about {
+    background: #0c0c12;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    max-width: 70ch;
+}
+
+.about-text strong {
+    color: var(--color-primary);
+}
+
+.about-card {
+    background: var(--color-glass);
+    border: var(--border-glass);
+    padding: 2rem;
+    border-radius: 10px;
+    /* 3D Pop-in Effect */
+    transform: translateZ(0) scale(0.95);
+    opacity: 0;
+    animation: pop-in 0.5s ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9) rotateX(-20deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateX(0deg);
+    }
+}
+
+
+/* =================================== */
+/* == 3. SKILLS SECTION             == */
+/* =================================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.skill-item {
+    background: var(--color-glass);
+    border: var(--border-glass);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* 3D Hover Lift-up Effect */
+.skill-item:hover {
+    transform: translateY(-10px) translateZ(30px) rotateX(5deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    border-color: var(--color-primary);
+}
+
+.skill-item h3 {
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+}
+
+/* 3D Rotating Progress Bar */
+.progress-bar-container {
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    border-radius: 5px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease-out;
+}
+
+/* Animate bar on scroll */
+.skill-item.is-visible .progress-bar {
+    transform: scaleX(var(--skill-level, 0));
+}
+
+.skill-item:hover .progress-bar-container {
+    transform: rotateX(20deg) scale(1.05);
+}
+
+/* =================================== */
+/* == 4. PROJECTS SECTION (3D FLIP) == */
+/* =================================== */
+#projects {
+    background: #0c0c12;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    perspective: 1500px; /* Enable 3D space for cards */
+}
+
+.project-card {
+    background-color: transparent;
+    width: 100%;
+    height: 350px;
+    perspective: 1000px;
+}
+
+.project-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.project-card:hover .project-card-inner {
+    transform: rotateY(180deg);
+}
+
+.project-card-front,
+.project-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 2rem;
+    background: var(--color-glass);
+    border: var(--border-glass);
+}
+
+.project-card-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-color: var(--color-gold);
+}
+
+.project-card-front h3 {
+    color: var(--color-gold);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.project-card-front p {
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.project-card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.project-card-back h3 {
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.project-card-back p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-card-back a {
+    color: var(--color-gold);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* =================================== */
+/* == 5. FREE FIRE SECTION          == */
+/* =================================== */
+.pricing-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.pricing-card {
+    background: var(--color-glass);
+    border: var(--border-glass);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    /* 3D Animated Border */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        transparent,
+        var(--color-primary),
+        var(--color-secondary),
+        transparent 30%
+    );
+    transform: translate(-50%, -50%);
+    animation: rotate-border 4s linear infinite;
+}
+
+.pricing-card-content {
+    position: relative;
+    z-index: 1;
+    background: var(--color-bg); /* Match body bg to cover gradient */
+    padding: 1rem;
+    border-radius: 8px; /* Slightly smaller radius */
+    height: calc(100% - 2rem); /* Adjust padding */
+    margin: 1rem; /* Create space for border */
+}
+
+
+@keyframes rotate-border {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.pricing-card h3 {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.pricing-card .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    margin: 1rem 0;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.pricing-card ul li {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.pricing-card ul li::before {
+    content: '✓';
+    color: var(--color-gold);
+    position: absolute;
+    left: 0;
+}
+
+.subsection-title {
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.review-card {
+    background: var(--color-glass);
+    border: var(--border-glass);
+    padding: 1.5rem;
+    border-radius: 8px;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+    transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
+}
+
+.review-card p {
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.review-card .reviewer {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* 3D Star Rating */
+.star-rating {
+    font-size: 1.2rem;
+    transform: translateZ(20px); /* Bring stars forward */
+}
+.star-rating .star.filled {
+    color: var(--color-gold);
+    text-shadow: 0 0 5px var(--color-gold);
+}
+.star-rating .star.empty {
+    color: #555;
+}
+
+
+/* =================================== */
+/* == 6. TRADING SECTION            == */
+/* =================================== */
+#trading {
+    background: #0c0c12;
+}
+
+.trading-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.trading-text h3 {
+    color: var(--color-gold);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+.trading-text p {
+    font-size: 1.1rem;
+}
+
+/* Mock 3D Trading Candles */
+.trading-chart-mockup {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    height: 250px;
+    padding: 1rem;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background: rgba(0,0,0,0.2);
+    perspective: 800px;
+}
+
+.candle-stick {
+    width: 20px;
+    position: relative;
+    transition: transform 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.candle-stick:hover {
+    transform: translateZ(20px) scale(1.1);
+}
+
+.candle-stick::before { /* Wick */
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+}
+.candle-stick::after { /* Body */
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.candle-stick.up {
+    height: 120px;
+}
+.candle-stick.up::before { top: -20px; height: 160px; background: #00ff00; }
+.candle-stick.up::after { top: 20px; height: 100px; background: #00ff00; box-shadow: 0 0 10px #00ff00; }
+
+.candle-stick.down {
+    height: 100px;
+}
+.candle-stick.down::before { top: -10px; height: 120px; background: #ff0000; }
+.candle-stick.down::after { top: 10px; height: 90px; background: #ff0000; box-shadow: 0 0 10px #ff0000; }
+
+.candle-stick.doji {
+    height: 30px;
+}
+.candle-stick.doji::before { top: -15px; height: 60px; background: #aaa; }
+.candle-stick.doji::after { top: 13px; height: 4px; background: #aaa; }
+
+/* =================================== */
+/* == 7. EDUCATION TIMELINE         == */
+/* =================================== */
+.timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* The vertical 3D line */
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(var(--color-primary), var(--color-secondary));
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    transform: translateZ(-10px);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    /* 3D Scroll Reveal */
+    opacity: 0;
+    transform: translateZ(-50px) scale(0.9);
+    transition: all 0.6s ease;
+}
+
+/* Animate on scroll */
+.timeline-item.is-visible {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 30px;
+    text-align: right;
+}
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 30px;
+    text-align: left;
+}
+
+/* The 3D circles on the timeline */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-bg);
+    border: 4px solid var(--color-primary);
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+    transition: all 0.3s ease;
+    transform: translateZ(10px);
+}
+.timeline-item:hover::after {
+    background-color: var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+.timeline-item:nth-child(odd)::after {
+    right: -10px;
+}
+.timeline-item:nth-child(even)::after {
+    left: -10px;
+}
+
+.timeline-content {
+    padding: 20px 30px;
+    background: var(--color-glass);
+    border: var(--border-glass);
+    border-radius: 8px;
+    position: relative;
+}
+.timeline-content h3 {
+    color: var(--color-gold);
+}
+.timeline-content .date {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* =================================== */
+/* == 8. HOBBIES SECTION            == */
+/* =================================== */
+#hobbies {
+    background: #0c0c12;
+}
+
+.hobbies-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.hobby-item {
+    width: 150px;
+    height: 150px;
+    background: var(--color-glass);
+    border: var(--border-glass);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    /* 3D Floating Icon */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.hobby-item:hover {
+    transform: translateY(-15px) translateZ(40px) rotateY(10deg);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+    border-color: var(--color-secondary);
+}
+
+.hobby-icon {
+    font-size: 3rem; /* Placeholder for icon */
+    margin-bottom: 0.5rem;
+    color: var(--color-secondary);
+    text-shadow: 0 0 10px var(--color-secondary);
+    transform: translateZ(20px);
+}
+
+
+/* =================================== */
+/* == 9. CONTACT FORM (Glassmorphism) == */
+/* =================================== */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    background: var(--color-glass);
+    border: var(--border-glass);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    /* 3D Tilt Effect */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+}
+
+.contact-form:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--color-text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Input focus/valid effect */
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label {
+    top: -15px;
+    left: 0;
+    font-size: 0.8rem;
+    color: var(--color-primary);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-bottom-color: var(--color-primary);
+}
+
+.cta-button-form {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    color: var(--color-primary);
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--color-primary);
+    transform: perspective(500px) translateZ(0);
+}
+
+.cta-button-form:hover {
+    color: var(--color-bg);
+    background: var(--color-primary);
+    box-shadow: 0 0 20px var(--color-primary), 0 0 40px var(--color-primary);
+    transform: perspective(500px) translateZ(20px);
+}
+
+/* =================================== */
+/* == 10. FOOTER SECTION            == */
+/* =================================== */
+#main-footer {
+    padding: 2rem 8%;
+    text-align: center;
+    background: linear-gradient(90deg, #0a0a0f, #1a1a2e, #0a0a0f);
+    background-size: 200% 100%;
+    animation: gradient-flow 10s ease infinite;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#main-footer p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+/* =================================== */
+/* == RESPONSIVENESS                == */
+/* =================================== */
+@media (max-width: 992px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .trading-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .trading-chart-mockup {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Simplification for this demo */
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    .hero-title .prefix {
+        font-size: 1.5rem;
+    }
+    
+    /* Center the timeline */
+    .timeline-container::after {
+        left: 20px;
+    }
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 60px;
+        padding-right: 15px;
+        text-align: left !important;
+    }
+    .timeline-item::after {
+        left: 10px !important;
+    }
+}

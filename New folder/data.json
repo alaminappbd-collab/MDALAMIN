@@ -1,0 +1,111 @@
+{
+  "personalInfo": {
+    "name": "MD ALAMIN SHEIKH",
+    "name_full": "MD ALAMIN SHEIKH",
+    "age": 16,
+    "status": "Single",
+    "country": "Bangladesh",
+    "occupation": "Science Student",
+    "learning": "Trading & Advanced Web Development",
+    "tagline": "Science Student • Learner • Free Fire ID Seller • Beginner Trader • Future Developer",
+    "typewriterRoles": [
+      "MD ALAMIN SHEIKH",
+      "A Science Student.",
+      "A Future Developer.",
+      "A Beginner Trader.",
+      "A Free Fire ID Seller."
+    ]
+  },
+  "contactInfo": {
+    "email": "SHEIKHTRADER1@YAHOO.COM",
+    "phone": "+880 1858-599684"
+  },
+  "skills": [
+    { "name": "HTML5", "level": 90 },
+    { "name": "CSS3 (Transforms & Animations)", "level": 85 },
+    { "name": "JavaScript (ES6+)", "level": 75 },
+    { "name": "Python (Beginner)", "level": 50 },
+    { "name": "Trading Analysis (Learning)", "level": 40 },
+    { "name": "Market Research", "level": 60 }
+  ],
+  "projects": [
+    {
+      "title": "Portfolio v1.0",
+      "type": "Personal Website",
+      "description": "My first personal portfolio website built with basic HTML and CSS to showcase my initial skills.",
+      "link": "#"
+    },
+    {
+      "title": "Study Tool",
+      "type": "Web Application (Concept)",
+      "description": "A concept for a web tool to help students organize notes and practice quizzes for science subjects.",
+      "link": "#"
+    },
+    {
+      "title": "Trading Dashboard",
+      "type": "UI/UX Concept",
+      "description": "A design concept for a personal trading dashboard to track assets and market movements.",
+      "link": "#"
+    }
+  ],
+  "freeFire": {
+    "items": [
+      {
+        "name": "Starter ID",
+        "price": "৳1,500",
+        "features": ["Level 50+", "Rare Gun Skin", "1x Elite Pass", "Secure Handover"]
+      },
+      {
+        "name": "Pro ID",
+        "price": "৳4,000",
+        "features": ["Level 65+", "Multiple Evo Guns", "5x Elite Pass", "Good Collection"]
+      },
+      {
+        "name": "VIP Collection ID",
+        "price": "Contact Me",
+        "features": ["Level 70+", "All Max Evo Guns", "All Elite Passes", "Ultra-Rare Items"]
+      }
+    ],
+    "reviews": [
+      {
+        "user": "MD LAM SHEIKH",
+        "rating": 5,
+        "comment": "100% trusted. Got my ID instantly. Very professional!"
+      },
+      {
+        "user": "MD ARAFAT SHEIKH",
+        "rating": 5,
+        "comment": "Best seller in Bangladesh. Alamin vai is very helpful."
+      },
+      {
+        "user": "MD OLID SHEIKH",
+        "rating": 5,
+        "comment": "Good ID, good price. Took a little time but transaction was safe."
+      }
+    ]
+  },
+  "trading": {
+    "description": "I am currently in the early stages of learning to trade. My focus is on understanding market structures, technical analysis, and risk management. I am practicing with demo accounts and studying chart patterns to build a solid foundation for my future in finance and tech."
+  },
+  "education": [
+    {
+      "degree": "Secondary School Certificate (SSC)",
+      "institution": "Placeholder High School",
+      "year": "2026 - Present",
+      "description": "Currently studying in the Science group, focusing on Physics, Chemistry, and Higher Mathematics."
+    },
+    {
+      "degree": "Junior School Certificate (JSC)",
+      "institution": "Placeholder High School",
+      "year": "2023",
+      "description": "Completed my junior school studies with a focus on core subjects."
+    }
+  ],
+  "hobbies": [
+    "Gaming",
+    "Coding",
+    "Reading",
+    "Trading",
+    "Exploring Tech"
+  ]
+}

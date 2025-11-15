@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD ALAMIN SHEIKH - Student & Future Developer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-loader">
+        <div class="intro-bg-particles"></div>
+        <div class="intro-3d-scene">
+            <div class="intro-text-wrapper">
+                <div class="intro-text">HELLO, I AM</div>
+                <div class="intro-name">MD ALAMIN SHEIKH</div>
+            </div>
+            <div class="intro-tagline">
+                Science Student • Learner • Free Fire ID Seller • Beginner Trader • Future Developer
+            </div>
+            <div class="css-shape cube"></div>
+            <div class="css-shape candle"></div>
+            <div class="css-shape book"></div>
+            <div class="css-shape pen"></div>
+        </div>
+    </div>
+
+    <div id="main-content">
+
+        <header id="main-header">
+            <nav id="navbar">
+                <div class="logo">HELLO.</div>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#freefire">ID Selling</a></li>
+                    <li><a href="#trading">Trading</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="prefix">I am</span>
+                    <span id="typewriter" class="neon-text-gold"></span>
+                </h1>
+                <p class="hero-subtitle" data-personal="tagline"></p>
+                <a href="#projects" class="cta-button">View My Work</a>
+            </div>
+            <div class="parallax-bg-layer"></div>
+        </section>
+
+        <section id="about" class="content-section">
+            <h2 class="section-title"><span>01.</span>About Me</h2>
+            <div class="about-container">
+                <div class="about-text">
+                    <h3 data-personal="name_full"></h3>
+                    <p>
+                        I'm a <strong data-personal="age"></strong>-year-old 
+                        <strong data-personal="occupation"></strong> from 
+                        <strong data-personal="country"></strong>.
+                        My passion lies at the intersection of technology and finance. 
+                        By day, I'm immersed in science, and by night, I'm honing my skills in coding and exploring the world of trading.
+                        I also manage a small business as a Free Fire ID seller.
+                    </p>
+                    <p><strong>Status:</strong> <span data-personal="status"></span></p>
+                    <p><strong>Learning:</strong> <span data-personal="learning"></span></p>
+                </div>
+                <div class="about-card">
+                    <h4>Contact Info</h4>
+                    <p><strong>Email:</strong> <span data-contact="email"></span></p>
+                    <p><strong>Phone:</strong> <span data-contact="phone"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="content-section">
+            <h2 class="section-title"><span>02.</span>My Skills</h2>
+            <div id="skills-grid" class="skills-grid">
+                </div>
+        </section>
+
+        <section id="projects" class="content-section">
+            <h2 class="section-title"><span>03.</span>Projects</h2>
+            <div id="projects-grid" class="projects-grid">
+                </div>
+        </section>
+
+        <section id="freefire" class="content-section">
+            <h2 class="section-title"><span>04.</span>Free Fire ID Selling</h2>
+            <p class="section-subtitle">Premium IDs & Secure Transactions</p>
+            
+            <div id="pricing-table" class="pricing-table">
+                </div>
+            
+            <h3 class="subsection-title">Customer Reviews</h3>
+            <div id="reviews-container" class="reviews-container">
+                </div>
+        </section>
+
+        <section id="trading" class="content-section">
+            <h2 class="section-title"><span>05.</span>My Trading Journey</h2>
+            <div class="trading-content">
+                <div class="trading-text">
+                    <h3>Beginner Trader</h3>
+                    <p data-trading="description"></p>
+                </div>
+                <div class="trading-chart-mockup">
+                    <div class="candle-stick up"></div>
+                    <div class="candle-stick down"></div>
+                    <div class="candle-stick up"></div>
+                    <div class="candle-stick doji"></div>
+                    <div class="candle-stick down"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="content-section">
+            <h2 class="section-title"><span>06.</span>Education</h2>
+            <div id="timeline" class="timeline-container">
+                </div>
+        </section>
+
+        <section id="hobbies" class="content-section">
+            <h2 class="section-title"><span>07.</span>Hobbies & Interests</h2>
+            <div id="hobbies-grid" class="hobbies-grid">
+                </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <h2 class="section-title"><span>08.</span>Get In Touch</h2>
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" required>
+                    <label for="name">Your Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" required>
+                    <label for="email">Your Email</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <label for="message">Your Message</label>
+                </div>
+                <button type="submit" class="cta-button-form">
+                    <span>Send Message</span>
+                </button>
+            </form>
+        </section>
+
+        <footer id="main-footer">
+            <p>&copy; <span id="footer-year"></span> <span data-personal="name_full"></span>. All Rights Reserved.</p>
+            <p>Designed with 3D CSS & Vanilla JS</p>
+        </footer>
+
+    </div> <script src="script.js" defer></script>
+</body>
+</html>
